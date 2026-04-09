@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesek Tunai Cair Cepat — Solusi Cair Dana Instan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    /* ── VARIABLES ── */
+    :root {
+      --gold:      #C9A84C;
+      --gold-lt:   #E8C97A;
+      --gold-dk:   #8B6914;
+      --bg:        #0A0A0B;
+      --bg2:       #111114;
+      --bg3:       #18181D;
+      --surface:   #1E1E25;
+      --border:    rgba(201,168,76,0.18);
+      --text:      #F0EDE6;
+      --muted:     #8A8790;
+      --danger:    #E05252;
+      --green:     #4CAF7D;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: .35;
+    }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .gold { color: var(--gold); }
+    .tag {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 14px; border-radius: 999px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 300; line-height: 1.1;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0;
+      transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,11,.88);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: .06em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span.dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; letter-spacing: .05em;
+      color: var(--muted); transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      color: var(--bg) !important;
+      padding: 9px 22px; border-radius: 4px;
+      font-size: 13px !important; font-weight: 500 !important;
+      letter-spacing: .04em;
+      transition: opacity .25s !important;
+    }
+    .nav-cta:hover { opacity: .85; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .burger span { display: block; width: 22px; height: 1.5px; background: var(--text); transition: .3s; }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 0 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 50%, rgba(201,168,76,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,.05) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    }
+    .hero-grid-line {
+      position: absolute; inset: 0; z-index: 0; opacity: .04;
+      background-image:
+        linear-gradient(var(--gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-label { margin-bottom: 20px; }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 300; line-height: 1.0;
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-subtitle {
+      font-size: 15px; color: var(--muted); max-width: 440px;
+      margin-bottom: 40px; line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      color: #0A0A0B; font-weight: 500; font-size: 14px;
+      padding: 14px 28px; border-radius: 4px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(201,168,76,.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,.35); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border);
+      color: var(--text); font-size: 14px;
+      padding: 14px 28px; border-radius: 4px;
+      transition: border-color .25s, background .25s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,.06); }
+    .hero-stats {
+      display: flex; gap: 36px; margin-top: 52px; padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; color: var(--gold);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: .05em; }
+    /* hero right card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.18), transparent 70%);
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+    .badge-live {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--green);
+      background: rgba(76,175,125,.12); border: 1px solid rgba(76,175,125,.3);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .badge-live::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse-green 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+      0%,100% { box-shadow: 0 0 0 0 rgba(76,175,125,.6); }
+      50% { box-shadow: 0 0 0 5px rgba(76,175,125,0); }
+    }
+    .platform-list { display: flex; flex-direction: column; gap: 12px; }
+    .platform-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-radius: 8px;
+      background: var(--bg3); border: 1px solid rgba(255,255,255,.05);
+      transition: border-color .25s;
+    }
+    .platform-item:hover { border-color: var(--border); }
+    .platform-left { display: flex; align-items: center; gap: 12px; }
+    .platform-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .platform-name { font-size: 14px; font-weight: 400; }
+    .platform-sub { font-size: 11px; color: var(--muted); }
+    .platform-rate {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; color: var(--gold);
+    }
+    .doku-badge {
+      margin-top: 20px; padding: 12px 16px;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(201,168,76,.06), rgba(201,168,76,.02));
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .doku-badge strong { color: var(--gold); }
+
+    /* ════════════════════════════════════════
+       HOW IT WORKS
+    ════════════════════════════════════════ */
+    #how { padding: 100px 0; background: var(--bg2); }
+    .section-head { text-align: center; margin-bottom: 64px; }
+    .section-head .tag { margin-bottom: 16px; }
+    .section-desc { color: var(--muted); font-size: 15px; max-width: 480px; margin: 16px auto 0; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+    .steps::before {
+      content: '';
+      position: absolute; top: 36px; left: 8%; right: 8%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 22px;
+      text-align: center; position: relative;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .step:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      color: var(--bg);
+      font-family: 'Bebas Neue'; font-size: 22px; letter-spacing: .04em;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 16px rgba(201,168,76,.3);
+    }
+    .step h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; margin-bottom: 10px; }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ════════════════════════════════════════
+       PLATFORMS / LAYANAN
+    ════════════════════════════════════════ */
+    #layanan { padding: 100px 0; }
+    .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .plat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 32px 28px;
+      position: relative; overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .plat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201,168,76,.4);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5);
+    }
+    .plat-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .plat-card:hover::after { opacity: 1; }
+    .plat-icon-wrap {
+      width: 56px; height: 56px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .plat-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 8px; }
+    .plat-card p { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.75; }
+    .plat-meta { display: flex; flex-direction: column; gap: 6px; }
+    .plat-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .plat-row span:first-child { color: var(--muted); }
+    .plat-row span:last-child { color: var(--gold); font-weight: 500; }
+
+    /* ════════════════════════════════════════
+       FORM PENGAJUAN
+    ════════════════════════════════════════ */
+    #pengajuan { padding: 100px 0; background: var(--bg2); }
+    .form-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .form-info h2 { margin-bottom: 20px; }
+    .form-info p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 28px; }
+    .benefit-list { display: flex; flex-direction: column; gap: 14px; }
+    .benefit-item { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .benefit-icon { color: var(--gold); font-size: 16px; flex-shrink: 0; }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px;
+    }
+    .form-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 12px; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg3); border: 1px solid rgba(255,255,255,.08);
+      color: var(--text); border-radius: 6px;
+      padding: 12px 14px; font-family: 'DM Sans', sans-serif;
+      font-size: 14px; transition: border-color .25s;
+      outline: none; appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--bg3); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-submit {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      color: var(--bg); font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 500; border: none;
+      border-radius: 6px; cursor: pointer;
+      transition: opacity .25s, transform .2s;
+      box-shadow: 0 6px 24px rgba(201,168,76,.3);
+    }
+    .btn-submit:hover { opacity: .88; transform: translateY(-1px); }
+    .form-note {
+      text-align: center; font-size: 11px; color: var(--muted);
+      margin-top: 14px; line-height: 1.6;
+    }
+    /* Notification */
+    #notify {
+      display: none; margin-top: 16px;
+      padding: 13px 16px; border-radius: 6px;
+      font-size: 13px; text-align: center;
+    }
+    #notify.success { background: rgba(76,175,125,.12); border: 1px solid rgba(76,175,125,.3); color: var(--green); }
+    #notify.error   { background: rgba(224,82,82,.12);  border: 1px solid rgba(224,82,82,.3);  color: var(--danger); }
+
+    /* ════════════════════════════════════════
+       DOKU GATEWAY SECTION
+    ════════════════════════════════════════ */
+    #doku { padding: 80px 0; }
+    .doku-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 52px 56px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .doku-inner::before {
+      content: '';
+      position: absolute; right: -80px; top: -80px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.1), transparent 70%);
+      pointer-events: none;
+    }
+    .doku-text h2 { margin-bottom: 16px; }
+    .doku-text p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 24px; }
+    .doku-features { display: flex; flex-wrap: wrap; gap: 10px; }
+    .doku-feat {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .doku-feat svg { color: var(--gold); }
+    .doku-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .doku-stat-box {
+      background: var(--bg3);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 10px; padding: 20px 18px;
+      text-align: center;
+    }
+    .doku-stat-box .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; color: var(--gold);
+    }
+    .doku-stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* ════════════════════════════════════════
+       FAQ
+    ════════════════════════════════════════ */
+    #faq { padding: 100px 0; background: var(--bg2); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 880px; margin: 0 auto; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; cursor: pointer; font-size: 14px; font-weight: 400;
+      transition: color .25s;
+      user-select: none;
+    }
+    .faq-q:hover { color: var(--gold); }
+    .faq-chevron {
+      width: 18px; height: 18px; flex-shrink: 0;
+      transition: transform .3s;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--gold); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      font-size: 13px; color: var(--muted); line-height: 1.75;
+      transition: max-height .4s ease, padding .3s;
+      padding: 0 22px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 22px 18px; }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 52px 0 28px;
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px;
+    }
+    .footer-brand h3 {
+      font-family: 'Bebas Neue'; font-size: 22px; letter-spacing: .06em; margin-bottom: 12px;
+    }
+    .footer-brand p { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 280px; }
+    .footer-col h4 {
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 13px; color: var(--muted); transition: color .25s; }
+    .footer-col ul li a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 24px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .footer-disclaimer {
+      max-width: 700px; font-size: 11px; color: var(--muted);
+      line-height: 1.6; opacity: .7;
+      margin-bottom: 16px;
+    }
+    /* WA Float */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.4);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,.5); }
+    .wa-float svg { width: 26px; height: 26px; fill: white; }
+
+    /* ════════════════════════════════════════
+       TICKER
+    ════════════════════════════════════════ */
+    .ticker-wrap {
+      background: var(--gold-dk); overflow: hidden;
+      padding: 8px 0; border-top: 1px solid rgba(201,168,76,.3);
+      border-bottom: 1px solid rgba(201,168,76,.3);
+    }
+    .ticker-track {
+      display: flex; gap: 0;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; color: rgba(255,255,255,.8);
+      padding: 0 36px;
+    }
+    .ticker-dot { color: var(--gold-lt); font-size: 8px; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner       { grid-template-columns: 1fr; }
+      .hero-card        { display: none; }
+      .steps            { grid-template-columns: 1fr 1fr; }
+      .steps::before    { display: none; }
+      .platform-grid    { grid-template-columns: 1fr; }
+      .form-wrap        { grid-template-columns: 1fr; }
+      .doku-inner       { grid-template-columns: 1fr; }
+      .footer-inner     { grid-template-columns: 1fr 1fr; }
+      .faq-grid         { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links        { display: none; }
+      .nav-links.open   { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg2); padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--border); }
+      .burger           { display: flex; }
+      .steps            { grid-template-columns: 1fr; }
+      .footer-inner     { grid-template-columns: 1fr; }
+      .form-row         { grid-template-columns: 1fr; }
+      .doku-visual      { grid-template-columns: 1fr 1fr; }
+      .footer-bottom    { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="dot"></span>
+        GESEK TUNAI<span class="gold"> CAIR CEPAT</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#how">Cara Kerja</a></li>
+        <li><a href="#layanan">Platform</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#pengajuan" class="nav-cta">Ajukan Sekarang</a></li>
+      </ul>
+      <div class="burger" id="burger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ TICKER ════ -->
+<div class="ticker-wrap" style="margin-top:64px">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Proses 15 Menit</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Dana Langsung Masuk Rekening</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Kredivo · Shopee PayLater · Akulaku · Cicilan Kartu Kredit</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Payment Gateway DOKU Terpercaya</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> 100% Aman & Terverifikasi</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Proses 15 Menit</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Dana Langsung Masuk Rekening</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Kredivo · Shopee PayLater · Akulaku · Cicilan Kartu Kredit</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> Payment Gateway DOKU Terpercaya</span>
+    <span class="ticker-item"><span class="ticker-dot">◆</span> 100% Aman & Terverifikasi</span>
+  </div>
+</div>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-line"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Left -->
+      <div>
+        <p class="hero-label tag">🔒 Transaksi Aman via DOKU Gateway</p>
+        <h1 class="hero-title reveal">
+          Gesek Tunai,<br><em>Cair Instan</em><br>Tanpa Ribet
+        </h1>
+        <p class="hero-subtitle reveal">
+          Konversi limit PayLater & Kredit Anda menjadi dana tunai segar dalam hitungan menit. Proses transparan, aman, dan terpercaya.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#pengajuan" class="btn-primary">
+            ⚡ Ajukan Sekarang
+          </a>
+          <a href="#how" class="btn-secondary">
+            Cara Kerja →
+          </a>
+        </div>
+        <div class="hero-stats reveal">
+          <div>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Transaksi Sukses</div>
+          </div>
+          <div>
+            <div class="stat-num">15M</div>
+            <div class="stat-label">Dana Dicairkan</div>
+          </div>
+          <div>
+            <div class="stat-num">99%</div>
+            <div class="stat-label">Kepuasan Klien</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Card -->
+      <div class="hero-card reveal">
+        <div class="card-top">
+          <h3 class="card-title">Platform Tersedia</h3>
+          <span class="badge-live">Live 24/7</span>
+        </div>
+        <div class="platform-list">
+          <div class="platform-item">
+            <div class="platform-left">
+              <div class="platform-icon" style="background:rgba(255,90,0,.12)">🛍️</div>
+              <div>
+                <div class="platform-name">Shopee PayLater</div>
+                <div class="platform-sub">SpayLater / SPayLater</div>
+              </div>
+            </div>
+            <div class="platform-rate">0.7%</div>
+          </div>
+          <div class="platform-item">
+            <div class="platform-left">
+              <div class="platform-icon" style="background:rgba(0,120,255,.12)">💳</div>
+              <div>
+                <div class="platform-name">Kredivo</div>
+                <div class="platform-sub">Cicilan 0% s/d 12 bln</div>
+              </div>
+            </div>
+            <div class="platform-rate">0.8%</div>
+          </div>
+          <div class="platform-item">
+            <div class="platform-left">
+              <div class="platform-icon" style="background:rgba(255,200,0,.12)">📱</div>
+              <div>
+                <div class="platform-name">Akulaku</div>
+                <div class="platform-sub">Paylater Instan</div>
+              </div>
+            </div>
+            <div class="platform-rate">0.8%</div>
+          </div>
+          <div class="platform-item">
+            <div class="platform-left">
+              <div class="platform-icon" style="background:rgba(76,175,125,.12)">🏦</div>
+              <div>
+                <div class="platform-name">Kartu Kredit</div>
+                <div class="platform-sub">Visa / Mastercard</div>
+              </div>
+            </div>
+            <div class="platform-rate">1.2%</div>
+          </div>
+        </div>
+        <div class="doku-badge">
+          <span>🛡️</span>
+          <span>Pembayaran diproses via <strong>DOKU</strong> — Payment Gateway Terpercaya Indonesia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HOW IT WORKS ════ -->
+<section id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Cara Kerja</span>
+      <h2 class="section-title">Proses Mudah,<br>Dana <em style="font-style:italic;color:var(--gold)">Cepat Cair</em></h2>
+      <p class="section-desc">Hanya 4 langkah untuk mengkonversi limit Anda menjadi dana tunai segar di rekening Anda.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Isi Formulir</h3>
+        <p>Lengkapi data diri dan platform PayLater yang ingin dicairkan. Proses pengisian kurang dari 3 menit.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Verifikasi</h3>
+        <p>Tim kami akan menghubungi Anda via WhatsApp untuk konfirmasi data dan nominal pencairan.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Transaksi DOKU</h3>
+        <p>Proses gesek dilakukan melalui payment gateway DOKU yang aman dan terenkripsi.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3>Dana Masuk</h3>
+        <p>Uang tunai langsung ditransfer ke rekening bank Anda dalam waktu 15–30 menit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LAYANAN / PLATFORMS ════ -->
+<section id="layanan">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Platform Kami</span>
+      <h2 class="section-title">Semua Platform<br><em style="font-style:italic;color:var(--gold)">Kami Layani</em></h2>
+      <p class="section-desc">Kami mendukung berbagai platform PayLater terpopuler di Indonesia dengan fee kompetitif.</p>
+    </div>
+    <div class="platform-grid">
+
+      <div class="plat-card reveal">
+        <div class="plat-icon-wrap" style="background:rgba(255,90,0,.1)">🛍️</div>
+        <h3>Shopee PayLater</h3>
+        <p>Cairkan limit SPayLater Anda dengan cepat. Tersedia untuk semua tier limit mulai dari Rp 500 ribu hingga puluhan juta rupiah.</p>
+        <div class="plat-meta">
+          <div class="plat-row"><span>Minimal Gesek</span><span>Rp 500.000</span></div>
+          <div class="plat-row"><span>Maksimal Gesek</span><span>Rp 30.000.000</span></div>
+          <div class="plat-row"><span>Fee Layanan</span><span>0.7% dari total</span></div>
+          <div class="plat-row"><span>Waktu Cair</span><span>15–30 menit</span></div>
+        </div>
+      </div>
+
+      <div class="plat-card reveal">
+        <div class="plat-icon-wrap" style="background:rgba(0,120,255,.1)">💳</div>
+        <h3>Kredivo</h3>
+        <p>Platform buy now pay later terpercaya. Cairkan limit Kredivo Anda untuk kebutuhan mendesak dengan cicilan fleksibel.</p>
+        <div class="plat-meta">
+          <div class="plat-row"><span>Minimal Gesek</span><span>Rp 500.000</span></div>
+          <div class="plat-row"><span>Maksimal Gesek</span><span>Rp 50.000.000</span></div>
+          <div class="plat-row"><span>Fee Layanan</span><span>0.8% dari total</span></div>
+          <div class="plat-row"><span>Waktu Cair</span><span>15–30 menit</span></div>
+        </div>
+      </div>
+
+      <div class="plat-card reveal">
+        <div class="plat-icon-wrap" style="background:rgba(255,200,0,.1)">📱</div>
+        <h3>Akulaku</h3>
+        <p>Gesek tunai Akulaku dengan proses cepat dan aman. Ideal untuk berbagai kebutuhan mendesak sehari-hari.</p>
+        <div class="plat-meta">
+          <div class="plat-row"><span>Minimal Gesek</span><span>Rp 500.000</span></div>
+          <div class="plat-row"><span>Maksimal Gesek</span><span>Rp 20.000.000</span></div>
+          <div class="plat-row"><span>Fee Layanan</span><span>0.8% dari total</span></div>
+          <div class="plat-row"><span>Waktu Cair</span><span>15–30 menit</span></div>
+        </div>
+      </div>
+
+      <div class="plat-card reveal">
+        <div class="plat-icon-wrap" style="background:rgba(76,175,125,.1)">🏦</div>
+        <h3>Kartu Kredit</h3>
+        <p>Proses gesek kartu kredit Visa dan Mastercard dari semua bank mayor Indonesia dengan fee transparan.</p>
+        <div class="plat-meta">
+          <div class="plat-row"><span>Minimal Gesek</span><span>Rp 1.000.000</span></div>
+          <div class="plat-row"><span>Maksimal Gesek</span><span>Rp 100.000.000</span></div>
+          <div class="plat-row"><span>Fee Layanan</span><span>1.2% dari total</span></div>
+          <div class="plat-row"><span>Waktu Cair</span><span>30–60 menit</span></div>
+        </div>
+      </div>
+
+      <div class="plat-card reveal">
+        <div class="plat-icon-wrap" style="background:rgba(255,60,120,.1)">💰</div>
+        <h3>GoPay Later</h3>
+        <p>Cairkan limit GoPay Later Anda dengan mudah dan cepat. Tersedia 24 jam untuk kebutuhan darurat Anda.</p>
+        <div class="plat-meta">
+          <div class="plat-row"><span>Minimal Gesek</span><span>Rp 300.000</span></div>
+          <div class="plat-row"><span>Maksimal Gesek</span><span>Rp 20.000.000</span></div>
+          <div class="plat-row"><span>Fee Layanan</span><span>0.8% dari total</span></div>
+          <div class="plat-row"><span>Waktu Cair</span><span>15–30 menit</span></div>
+        </div>
+      </div>
+
+      <div class="plat-card reveal">
+        <div class="plat-icon-wrap" style="background:rgba(201,168,76,.1)">✨</div>
+        <h3>Platform Lainnya</h3>
+        <p>Punya platform lain yang ingin dicairkan? Hubungi kami untuk konfirmasi. Kami terus menambah platform baru.</p>
+        <div class="plat-meta">
+          <div class="plat-row"><span>OVO PayLater</span><span>✅ Tersedia</span></div>
+          <div class="plat-row"><span>Traveloka PayLater</span><span>✅ Tersedia</span></div>
+          <div class="plat-row"><span>Lazada PayLater</span><span>✅ Tersedia</span></div>
+          <div class="plat-row"><span>Platform Baru</span><span>Hubungi CS</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════ DOKU SECTION ════ -->
+<section id="doku">
+  <div class="container">
+    <div class="doku-inner reveal">
+      <div class="doku-text">
+        <span class="tag">Payment Gateway</span>
+        <h2 class="section-title" style="margin:16px 0">Transaksi Aman<br>via <em style="font-style:italic;color:var(--gold)">DOKU</em></h2>
+        <p>Semua transaksi gesek tunai kami diproses melalui DOKU — payment gateway lokal terkemuka yang telah beroperasi sejak 2007 dan dipercaya oleh ribuan merchant di seluruh Indonesia.</p>
+        <div class="doku-features">
+          <span class="doku-feat">🔐 Enkripsi SSL/TLS</span>
+          <span class="doku-feat">🏛️ Terdaftar OJK</span>
+          <span class="doku-feat">✅ PCI-DSS Compliant</span>
+          <span class="doku-feat">🛡️ 3D Secure</span>
+          <span class="doku-feat">⚡ Real-Time Settlement</span>
+          <span class="doku-feat">📊 Notifikasi Instan</span>
+        </div>
+      </div>
+      <div class="doku-visual">
+        <div class="doku-stat-box">
+          <div class="num">15+</div>
+          <div class="lbl">Tahun Beroperasi</div>
+        </div>
+        <div class="doku-stat-box">
+          <div class="num">10K+</div>
+          <div class="lbl">Merchant Aktif</div>
+        </div>
+        <div class="doku-stat-box">
+          <div class="num">99.9%</div>
+          <div class="lbl">Uptime System</div>
+        </div>
+        <div class="doku-stat-box">
+          <div class="num">256bit</div>
+          <div class="lbl">Enkripsi Data</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FORM PENGAJUAN ════ -->
+<section id="pengajuan">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Ajukan Sekarang</span>
+      <h2 class="section-title">Mulai Pencairan<br><em style="font-style:italic;color:var(--gold)">Dana Anda</em></h2>
+    </div>
+    <div class="form-wrap">
+      <div class="form-info reveal">
+        <h2 class="section-title" style="font-size:38px;margin-bottom:16px">Kenapa Pilih Kami?</h2>
+        <p>Kami hadir untuk membantu Anda mengakses dana tunai dari limit PayLater dengan proses yang transparan, cepat, dan aman.</p>
+        <div class="benefit-list">
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Proses verifikasi kurang dari 15 menit</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Dana masuk rekening hari yang sama</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Fee kompetitif mulai 0.7%</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Layanan 24 jam, 7 hari seminggu</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Transaksi aman via DOKU Gateway</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> CS responsif via WhatsApp</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Tidak perlu agunan atau jaminan</div>
+          <div class="benefit-item"><span class="benefit-icon">✦</span> Sudah melayani 500+ transaksi sukses</div>
+        </div>
+      </div>
+      <div class="form-box reveal">
+        <h3>Form Pengajuan Gesek Tunai</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="f_nama" placeholder="Budi Santoso" />
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp</label>
+            <input type="text" id="f_wa" placeholder="08xxxxxxxxxx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Platform PayLater</label>
+          <select id="f_platform">
+            <option value="">— Pilih Platform —</option>
+            <option>Shopee PayLater (SPayLater)</option>
+            <option>Kredivo</option>
+            <option>Akulaku</option>
+            <option>Kartu Kredit Visa/Mastercard</option>
+            <option>GoPay Later</option>
+            <option>OVO PayLater</option>
+            <option>Traveloka PayLater</option>
+            <option>Lazada PayLater</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nominal Limit Anda</label>
+            <input type="text" id="f_limit" placeholder="Rp 5.000.000" />
+          </div>
+          <div class="form-group">
+            <label>Nominal Pencairan</label>
+            <input type="text" id="f_nominal" placeholder="Rp 3.000.000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Bank Tujuan Transfer</label>
+          <select id="f_bank">
+            <option value="">— Pilih Bank —</option>
+            <option>BCA</option>
+            <option>BRI</option>
+            <option>BNI</option>
+            <option>Mandiri</option>
+            <option>CIMB Niaga</option>
+            <option>Permata Bank</option>
+            <option>Danamon</option>
+            <option>BSI</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Catatan Tambahan (Opsional)</label>
+          <textarea id="f_catatan" placeholder="Kebutuhan dana, pertanyaan, dll..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">⚡ Kirim Pengajuan via WhatsApp</button>
+        <div id="notify"></div>
+        <p class="form-note">
+          🔒 Data Anda aman dan tidak akan disebarluaskan.<br>
+          Tim kami akan menghubungi dalam 5–15 menit.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">FAQ</span>
+      <h2 class="section-title">Pertanyaan yang<br><em style="font-style:italic;color:var(--gold)">Sering Ditanya</em></h2>
+    </div>
+    <div class="faq-grid" id="faqGrid">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah gesek tunai ini aman dan legal?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Layanan kami beroperasi dengan menggunakan payment gateway resmi DOKU yang terdaftar dan diawasi oleh Bank Indonesia & OJK. Semua transaksi terenkripsi dan tercatat dengan aman.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Berapa lama dana cair ke rekening saya?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Rata-rata proses memakan waktu 15–30 menit setelah verifikasi data selesai. Untuk kartu kredit bisa memakan waktu hingga 60 menit tergantung bank penerbit.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Berapa fee / biaya layanan gesek tunai?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Fee mulai dari 0.7% untuk Shopee PayLater dan GoPay Later, 0.8% untuk Kredivo dan Akulaku, serta 1.2% untuk kartu kredit. Fee dihitung dari total nominal pencairan dan sudah transparan sejak awal.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Berapa minimal dan maksimal pencairan?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Minimal pencairan adalah Rp 300.000 (tergantung platform). Tidak ada batasan maksimal selama masih dalam limit yang tersedia di platform Anda. Untuk nominal besar, silakan konfirmasi ke CS kami.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Dokumen apa yang diperlukan?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Hanya perlu KTP dan akses ke platform PayLater Anda. Tidak diperlukan dokumen rumit, agunan, atau jaminan apapun.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bagaimana cara pembayaran / pelunasannya?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-a">Pelunasan dilakukan langsung ke platform PayLater Anda sesuai jadwal tagihan masing-masing platform (Shopee, Kredivo, dll). Kami hanya membantu proses pencairan; tagihan tetap pada platform asalnya.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>GESEK TUNAI <span class="gold">CAIR CEPAT</span></h3>
+        <p>Solusi pencairan limit PayLater dan kartu kredit terpercaya di Indonesia. Proses cepat, transparan, dan aman via payment gateway DOKU.</p>
+        <div style="margin-top:20px; display:flex; gap:12px">
+          <a href="#" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px;transition:color .25s,border-color .25s" onmouseover="this.style.color='#25D366';this.style.borderColor='#25D366'" onmouseout="this.style.color='';this.style.borderColor=''">💬</a>
+          <a href="#" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px;transition:color .25s,border-color .25s" onmouseover="this.style.color='#E1306C';this.style.borderColor='#E1306C'" onmouseout="this.style.color='';this.style.borderColor=''">📸</a>
+          <a href="#" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px;transition:color .25s,border-color .25s" onmouseover="this.style.color='#1877F2';this.style.borderColor='#1877F2'" onmouseout="this.style.color='';this.style.borderColor=''">👤</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#layanan">Shopee PayLater</a></li>
+          <li><a href="#layanan">Kredivo</a></li>
+          <li><a href="#layanan">Akulaku</a></li>
+          <li><a href="#layanan">Kartu Kredit</a></li>
+          <li><a href="#layanan">GoPay Later</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#how">Cara Kerja</a></li>
+          <li><a href="#pengajuan">Ajukan Sekarang</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#doku">Keamanan DOKU</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="https://wa.me/6281234567890">WhatsApp CS</a></li>
+          <li><a href="mailto:info@gesektunaicaircepat.com">Email Kami</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      ⚠️ <strong>Disclaimer:</strong> Layanan ini ditujukan untuk membantu individu mengakses likuiditas dari limit kredit yang mereka miliki. Pengguna bertanggung jawab atas tagihan kepada masing-masing platform penerbit. Pastikan Anda memahami kemampuan bayar sebelum melakukan pencairan. Kami bukan bagian dari Shopee, Kredivo, Akulaku, atau DOKU — kami adalah mitra pencairan independen.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2025 Gesek Tunai Cair Cepat. All rights reserved.</span>
+      <span>Payment Gateway by <span class="gold">DOKU</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20bertanya%20tentang%20gesek%20tunai" class="wa-float" target="_blank" title="Chat via WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ════ SCRIPTS ════ -->
+<script>
+  /* ── Navbar scroll ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── Mobile nav ── */
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  /* ── Scroll Reveal ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── FAQ ── */
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Format currency input ── */
+  ['f_limit','f_nominal'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', function() {
+      let raw = this.value.replace(/[^0-9]/g, '');
+      if (raw) this.value = 'Rp ' + parseInt(raw).toLocaleString('id-ID');
+    });
+  });
+
+  /* ── Form Submit → WhatsApp ── */
+  function submitForm() {
+    const nama     = document.getElementById('f_nama').value.trim();
+    const wa       = document.getElementById('f_wa').value.trim();
+    const platform = document.getElementById('f_platform').value;
+    const limit    = document.getElementById('f_limit').value.trim();
+    const nominal  = document.getElementById('f_nominal').value.trim();
+    const bank     = document.getElementById('f_bank').value;
+    const catatan  = document.getElementById('f_catatan').value.trim();
+    const notify   = document.getElementById('notify');
+
+    if (!nama || !wa || !platform || !nominal || !bank) {
+      notify.className = 'error';
+      notify.style.display = 'block';
+      notify.textContent = '⚠️ Harap lengkapi semua field yang wajib diisi.';
+      return;
+    }
+    if (!/^08\d{8,11}$/.test(wa.replace(/\s/g,''))) {
+      notify.className = 'error';
+      notify.style.display = 'block';
+      notify.textContent = '⚠️ Format nomor WhatsApp tidak valid. Contoh: 081234567890';
+      return;
+    }
+
+    const msg = encodeURIComponent(
+`Halo Admin Gesek Tunai Cair Cepat 👋
+
+Saya ingin mengajukan pencairan dana:
+
+👤 *Nama*: ${nama}
+📱 *WhatsApp*: ${wa}
+💳 *Platform*: ${platform}
+💰 *Limit Tersedia*: ${limit || 'tidak disebutkan'}
+💵 *Nominal Pencairan*: ${nominal}
+🏦 *Bank Tujuan*: ${bank}
+📝 *Catatan*: ${catatan || '-'}
+
+Mohon konfirmasi dan panduan selanjutnya. Terima kasih!`
+    );
+
+    notify.className = 'success';
+    notify.style.display = 'block';
+    notify.textContent = '✅ Pengajuan dikirim! Anda akan diarahkan ke WhatsApp CS...';
+
+    setTimeout(() => {
+      window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank');
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
